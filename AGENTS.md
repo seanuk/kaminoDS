@@ -65,6 +65,7 @@ This repo is public. Products that use kaminoDS live in their own private repos.
 - Imports flow one way: products import kaminoDS; kaminoDS never imports a product.
 - Use only made-up sample content in stories and docs. Never use a real product's name, copy, data or domain.
 - A component moves into kaminoDS only when it is generic. If only one product needs it, it stays in that product's repo.
+- Products copy components in through the shadcn registry (`npx shadcn add @kamino/<name>`). `scripts/build-registry.mjs` writes `registry.json` from the source on every deploy, so a new file in `src/components/ui`, `src/lib` or `src/hooks` is published automatically. Dependencies come from its imports. Don't edit `registry.json` by hand.
 
 ## Icons
 - Interface icons come from Lucide: `import { SearchIcon } from "lucide-react"`. Use the `Icon` suffix.
