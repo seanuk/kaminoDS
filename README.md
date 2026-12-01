@@ -32,6 +32,8 @@ Products live in their own repos and copy kaminoDS components in through its [sh
    npx shadcn add @kamino/button @kamino/card
    ```
 
+   Or install every component at once with `npx shadcn add @kamino/all`.
+
 3. Restyle the product in its own CSS file by overriding the semantic tokens from `globals.css`, such as `--color-action-primary`. Don't edit the copied files to change the look.
 
 To pick up a newer version of a component, run the same command again with `--overwrite`. Check the diff before committing, as it replaces any local changes.

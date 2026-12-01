@@ -104,6 +104,17 @@ const items = [
   }),
 ]
 
+// One item that pulls in every component, for new products: `npx shadcn add @kamino/all`.
+items.push({
+  name: "all",
+  type: "registry:item",
+  title: "All components",
+  description: "Every kaminoDS component, with the helpers they need. Install the theme separately.",
+  registryDependencies: items
+    .filter((item) => item.type === "registry:ui")
+    .map((item) => url(item.name)),
+})
+
 const registry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
   name: "kaminods",
