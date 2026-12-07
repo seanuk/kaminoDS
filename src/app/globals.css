@@ -268,6 +268,13 @@
   --shadow-focus-primary: 0 0 0 2px var(--color-white), 0 0 0 4px var(--color-border-focus);
   --shadow-focus-error: 0 0 0 2px var(--color-white), 0 0 0 4px var(--color-border-focus-error);
 
+  /* Easing. Replaces Tailwind's weak defaults, so ease-out and ease-in-out use these curves.
+     ease-out: things entering or leaving. ease-in-out: things moving on screen.
+     ease-drawer: sheets and drawers. Don't use ease-in for UI; it feels slow. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
   --breakpoint-watch: 10rem;
   --breakpoint-mobile-sm: 20rem;
   --breakpoint-mobile: 25rem;
@@ -387,6 +394,35 @@
   --number-border-width-md: var(--grid-2);
   --number-border-width-lg: var(--grid-4);
   --number-border-width-xl: var(--grid-8);
+
+  /* Primitives: duration */
+  --duration-0: 0ms;
+  --duration-100: 100ms;
+  --duration-150: 150ms;
+  --duration-200: 200ms;
+  --duration-250: 250ms;
+  --duration-300: 300ms;
+  --duration-400: 400ms;
+  --duration-500: 500ms;
+
+  /* Semantic: motion. UI motion stays at 300ms or under; modals, sheets and toasts are the exceptions.
+     Exits run faster than entrances. Never animate keyboard-triggered actions. */
+  --motion-duration-instant: var(--duration-0);
+  --motion-duration-press: var(--duration-150);
+  --motion-duration-hover: var(--duration-150);
+  --motion-duration-tooltip: var(--duration-150);
+  --motion-duration-popover: var(--duration-200);
+  --motion-duration-exit: var(--duration-150);
+  --motion-duration-modal: var(--duration-250);
+  --motion-duration-sheet: var(--duration-400);
+  --motion-duration-toast: var(--duration-400);
+  --motion-ease-enter: var(--ease-out);
+  --motion-ease-move: var(--ease-in-out);
+  --motion-ease-hover: ease;
+  --motion-ease-sheet: var(--ease-drawer);
+  --motion-ease-constant: linear;
+  --motion-scale-press: 0.97;
+  --motion-scale-enter: 0.95;
 
   /* Components: button */
   --button-small-padding-l-r: var(--number-spacing-sm);
@@ -617,6 +653,14 @@
   --sidebar-accent-foreground: var(--color-content-primary);
   --sidebar-border: var(--color-border-secondary);
   --sidebar-ring: var(--color-border-focus);
+}
+
+/* Reduced motion: keep fades, drop scale. Components using the motion scale tokens follow automatically. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-scale-press: 1;
+    --motion-scale-enter: 1;
+  }
 }
 
 .dark {

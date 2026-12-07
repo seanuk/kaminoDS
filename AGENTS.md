@@ -49,13 +49,22 @@ Use the most specific token that exists: component, then semantic, then grid.
 | Colour | Component token, else semantic `--color-*`, else a shadcn role, which points at the semantic tokens | `bg-(--button-primary-surface)`, `text-(--color-content-tertiary)` |
 | Type | `text-<style>` from the text styles in `globals.css`, or its parts when the colour or size varies | `text-body-md`, `text-(length:--text-body-md)`, `font-(weight:--text-button-md--font-weight)` |
 | Shadow | `shadow-sm`, `shadow-md`, `shadow-lg`, or a focus ring token | `shadow-(--shadow-focus-primary)` |
+| Motion | Semantic `--motion-*`, else `--duration-*` and `--ease-*` | `duration-(--motion-duration-popover) ease-(--motion-ease-enter)` |
 
-- Keyword values with no token are fine: `w-full`, `h-auto`, `flex-1`, `top-1/2`, `tracking-normal`, `z-50`. So are animation utilities (`animate-spin`, `fade-in-0`, `zoom-in-95`), because motion has no tokens yet.
+- Keyword values with no token are fine: `w-full`, `h-auto`, `flex-1`, `top-1/2`, `tracking-normal`, `z-50`. So are tw-animate-css's enter and exit utilities (`animate-spin`, `fade-in-0`, `zoom-in-95`), but set their duration and easing with motion tokens. Don't use Tailwind's number durations (`duration-200`).
 - Number props that can't take a CSS variable (`sideOffset`) use a value from the grid.
 - If a value has no token, add it to `globals.css` first, or ask. Do not invent a one-off value.
 - Borders sit inside a component's size, so subtract the border from padding: `px-[calc(var(--input-default-padding-l-r)-var(--input-default-border-width))]`.
 - In `cn()`, put the line height after the text size. `cn` drops a line height that comes first.
 - New text styles must be added to the `font-size` group in `src/lib/utils.ts`, or `cn` treats them as colours.
+
+## Motion
+- For animations, transitions, transforms and interaction polish, use the `emil-design-eng` skill if it's installed.
+- Motion values are tokens in `globals.css`. Don't hard-code `cubic-bezier(...)` or milliseconds. If the skill suggests a value with no token, add the token first.
+- UI motion stays at 300ms or under. Dialogs, Sheets and Toasts are the exceptions. Exits run faster than entrances.
+- Animate `transform` and `opacity`, not `transition-all`. Never animate keyboard-triggered actions.
+- Popovers scale from their trigger with `origin-(--transform-origin)`. Dialogs stay centred.
+- Reduced motion keeps fades and drops scale. The `--motion-scale-*` tokens already do this.
 
 ## Public repo, private products
 This repo is public. Products that use kaminoDS live in their own private repos.
@@ -75,4 +84,4 @@ This repo is public. Products that use kaminoDS live in their own private repos.
 - Lucide has no brand icons. Brand logos are added one at a time, as they are needed.
 
 ## Status
-- Done: project, shadcn, design tokens, text styles, Heatmap, Meter, Segmented Control, Tab Bar, Upload Area, Button, Button Group, Pagination, Chart, Context Menu, Dialog, Dropdown Menu, Questionnaire, Sheet, Sidebar, Stat, Table, Menubar, Navigation Menu, Input, form components, date picker, Chip, Accordion, Alert, Avatar, Breadcrumb, Card, Skeleton, Spinner, Tabs, Tooltip, Icons foundation page, Tokens foundation page, Storybook.
+- Done: project, shadcn, design tokens, text styles, Heatmap, Meter, Segmented Control, Tab Bar, Upload Area, Button, Button Group, Pagination, Chart, Context Menu, Dialog, Dropdown Menu, Questionnaire, Sheet, Sidebar, Stat, Table, Menubar, Navigation Menu, Input, form components, date picker, Chip, Accordion, Alert, Avatar, Breadcrumb, Card, Skeleton, Spinner, Tabs, Tooltip, Icons foundation page, Tokens foundation page, motion tokens, Motion foundation page, Storybook.

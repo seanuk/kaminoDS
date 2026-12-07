@@ -23,17 +23,21 @@ type Token = {
 
 // Reads the token declarations straight from globals.css, so this page lists
 // whatever the theme holds. Only the light theme is read: `@theme static` and
-// `:root`. Text styles have their own page.
+// `:root`, skipping overrides inside `@media`. Text styles have their own page.
 function parseTokens(source: string) {
   const tokens: Token[] = []
   let block: "theme" | "root" | null = null
+  let inMedia = false
   let section = ""
 
   for (const raw of source.split("\n")) {
     const line = raw.trim()
 
+    if (line.startsWith("@media")) inMedia = true
+    else if (raw === "}") inMedia = false
+
     if (line.startsWith("@theme static")) block = "theme"
-    else if (line.startsWith(":root")) block = "root"
+    else if (line.startsWith(":root") && !inMedia) block = "root"
     else if (line.startsWith("@") || line.startsWith(".") || line === "}") block = null
     if (!block) continue
 
@@ -64,6 +68,7 @@ function place(
     if (name.startsWith("--text-") || name.startsWith("--tracking-")) return null
     if (name.startsWith("--breakpoint-")) return { layer: "Primitives", group: "Breakpoints" }
     if (name.startsWith("--shadow-")) return { layer: "Semantic", group: "Shadow" }
+    if (name.startsWith("--ease-")) return { layer: "Primitives", group: "Easing" }
 
     const colour = name.replace("--color-", "")
     if (colour.startsWith("brand-")) return { layer: "Primitives", group: "Brand (alias of blue)" }
@@ -80,6 +85,8 @@ function place(
   }
 
   if (name.startsWith("--grid-")) return { layer: "Primitives", group: "Grid" }
+  if (name.startsWith("--duration-")) return { layer: "Primitives", group: "Duration" }
+  if (name.startsWith("--motion-")) return { layer: "Semantic", group: "Motion" }
   if (name.startsWith("--number-")) {
     const kind = name.replace("--number-", "").replace(/-[a-z]+$/, "")
     return { layer: "Semantic", group: kind.replace(/-/g, " ") }

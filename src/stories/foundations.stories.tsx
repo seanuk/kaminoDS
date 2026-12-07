@@ -2,6 +2,7 @@ import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 import { icons, SearchIcon } from "lucide-react"
 
+import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import colourGuidelines from "./foundations/colour.guidelines.md?raw"
 import typeGuidelines from "./foundations/type.guidelines.md?raw"
@@ -10,6 +11,7 @@ import elevationGuidelines from "./foundations/elevation.guidelines.md?raw"
 import layoutGuidelines from "./foundations/layout.guidelines.md?raw"
 import iconsGuidelines from "./foundations/icons.guidelines.md?raw"
 import tokensGuidelines from "./foundations/tokens.guidelines.md?raw"
+import motionGuidelines from "./foundations/motion.guidelines.md?raw"
 import { TokenReference } from "./foundations/tokens"
 
 const meta = {
@@ -393,6 +395,112 @@ export const Elevation: Story = {
       ))}
     </div>
   ),
+}
+
+const easings = [
+  { name: "enter", variable: "--motion-ease-enter" },
+  { name: "move", variable: "--motion-ease-move" },
+  { name: "sheet", variable: "--motion-ease-sheet" },
+  { name: "hover", variable: "--motion-ease-hover" },
+  { name: "constant", variable: "--motion-ease-constant" },
+]
+
+const durations = [
+  "press",
+  "hover",
+  "tooltip",
+  "popover",
+  "exit",
+  "modal",
+  "sheet",
+  "toast",
+].map((name) => ({ name, variable: `--motion-duration-${name}` }))
+
+// The inner track is the width of the lane minus the dot, so translating it
+// by its own width lands the dot at the far end, using transform only.
+function MotionLane({
+  label,
+  played,
+  easing,
+  duration,
+}: {
+  label: string
+  played: boolean
+  easing: string
+  duration: string
+}) {
+  return (
+    <div className="flex items-center gap-(--number-spacing-sm)">
+      <span className="w-(--grid-128) shrink-0 font-mono text-label-sm text-content-secondary">
+        {label}
+      </span>
+      <div className="relative h-(--grid-16) flex-1 rounded-(--number-radius-full) bg-surface-tertiary">
+        <span
+          className="absolute inset-y-0 left-0 right-(--grid-16) transition-transform"
+          style={{
+            transform: played ? "translateX(100%)" : "translateX(0)",
+            transitionDuration: `var(${duration})`,
+            transitionTimingFunction: `var(${easing})`,
+          }}
+        >
+          <span className="block size-(--grid-16) rounded-(--number-radius-full) bg-primary" />
+        </span>
+      </div>
+    </div>
+  )
+}
+
+function MotionDemo() {
+  const [played, setPlayed] = React.useState(false)
+
+  return (
+    <div className="flex max-w-(--grid-640) flex-col gap-(--number-spacing-lg)">
+      <Button className="self-start" onClick={() => setPlayed((value) => !value)}>
+        {played ? "Reverse" : "Play"}
+      </Button>
+
+      <section className="flex flex-col gap-(--number-spacing-xs)">
+        <h3>Easing, at the sheet duration so the curve is visible</h3>
+        {easings.map(({ name, variable }) => (
+          <MotionLane
+            key={name}
+            label={name}
+            played={played}
+            easing={variable}
+            duration="--motion-duration-sheet"
+          />
+        ))}
+      </section>
+
+      <section className="flex flex-col gap-(--number-spacing-xs)">
+        <h3>Duration, with the enter curve</h3>
+        {durations.map(({ name, variable }) => (
+          <MotionLane
+            key={name}
+            label={name}
+            played={played}
+            easing="--motion-ease-enter"
+            duration={variable}
+          />
+        ))}
+      </section>
+
+      <section className="flex flex-col gap-(--number-spacing-xs)">
+        <h3>Press</h3>
+        <button
+          type="button"
+          className="size-(--grid-128) rounded-(--number-radius-xs) bg-surface-tertiary text-label-sm text-content-secondary transition-transform duration-(--motion-duration-press) ease-(--motion-ease-enter) active:scale-(--motion-scale-press)"
+        >
+          Press and hold
+        </button>
+      </section>
+    </div>
+  )
+}
+
+export const Motion: Story = {
+  parameters: { docs: { description: { story: motionGuidelines } } },
+  render: () => <MotionDemo />,
 }
 
 export const Layout: Story = {
